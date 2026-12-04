@@ -51,13 +51,15 @@ Chuyển đổi nền tảng lõi của Neuro Studio từ **chế độ không c
 
 > **Nguyên tắc phối hợp:** Mọi module trong cùng một tuần được chia tách độc lập qua **hợp đồng giao diện** (xem `docs/API.md` và `docs/ARCHITECTURE.md`) và kiểm thử bằng `mock/fake` để không ai phải chờ người khác hoàn thành mới bắt đầu code.
 
+> **Cập nhật hạn nộp từ T2 (04/12/2026):** Mỗi tuần có đủ 7 ngày từ thứ Sáu đến hết thứ Năm. Hạn cuối là **23:59 giờ Việt Nam** vào 10/12 (T2), 17/12 (T3), 24/12 (T4) và 31/12 (T5). Review/tích hợp bắt đầu từ ngày kế tiếp, không yêu cầu cộng tác viên nộp sớm để dành thời gian review. **T1 giữ nguyên.** Lịch tích hợp cuối đợt chuyển sang sau hạn T5, từ **01/01/2027**; không còn yêu cầu chốt merge trong ngày 31/12. Phân công T2 hiện hành nằm trong issues #3–#8, #16 và docs/CONTRIBUTING.md.
+
 | Tuần | Mốc thời gian | Trọng tâm kỹ thuật | Module / Đầu việc độc lập | Thời điểm tích hợp |
 |---|---|---|---|---|
 | **T1** | 27/11 – 03/12 | **Nền tảng & CI** *(Hoàn thành sớm)* | CI (`ruff`, `pytest`, Frontend build, Branch Protection); bộ 5 tài liệu `docs/`; danh sách GitHub Issues. | Đã hoàn tất trên `main` trước khi mở T2. |
 | **T2** | 04/12 – 10/12 | **Lõi xác thực Backend (Song song)** | 1. API Router đăng ký/đăng nhập (mock repo/service)<br>2. CSDL tài khoản (`users` schema, migration, repository)<br>3. Dịch vụ xác thực (hash password, token/session, middleware)<br>4. Khung contract test & rà soát đồng bộ giao diện | Ghép 3 module Backend thật ở **T3**. |
 | **T3** | 11/12 – 17/12 | **Tích hợp Auth Backend + UI Auth + Docker RFC** | 1. Tích hợp router + repo + auth service thành API chạy thật<br>2. Dựng 2 trang React Đăng nhập / Đăng ký (API giả lập)<br>3. Nghiên cứu cách ly worker huấn luyện bằng Docker (`docs/DOCKER_WORKER_RFC.md`) | Kết nối UI với API thật ở **T4**. |
 | **T4** | 18/12 – 24/12 | **Nối UI Auth + Schema & Logic Ownership** | 1. Kết nối giao diện React với API Auth thật + quản lý phiên & bảo vệ route<br>2. Bổ sung thông tin sở hữu tài nguyên trong `studio.db` + migration bảo toàn dữ liệu cũ<br>3. Xây dựng cơ chế/dependency kiểm tra quyền sở hữu tài nguyên (test giả lập) | Áp dụng ownership vào toàn bộ API ở **T5**. |
-| **T5** | 25/12 – 31/12 | **Phân quyền API Đọc/Ghi + Kiểm thử E2E** | 1. Phân quyền API tạo/sửa/xóa (`write_routes`, hạn 28/12)<br>2. Phân quyền API đọc/liệt kê (`read_routes` + đăng ký router chính, hạn 29/12)<br>3. Kiểm thử tích hợp E2E xác thực & cách ly dữ liệu chéo tài khoản (30/12) & chốt merge (31/12) | Chốt tích hợp đợt 1 vào **31/12/2026**. |
+| **T5** | 25/12 – 31/12 | **Phân quyền API Đọc/Ghi + Chuẩn bị kiểm thử E2E** | 1. Phân quyền API ghi (`write_routes`), test độc lập, hạn 23:59 ngày 31/12<br>2. Phân quyền API đọc/liệt kê (`read_routes`), test độc lập, cùng hạn 23:59 ngày 31/12<br>3. Chuẩn bị fixture, contract test và kịch bản E2E bằng fake trong tuần | Trưởng ban đăng ký router chính, review và chạy E2E với module thật **từ 01/01/2027**, sau hạn nộp của cả hai nhánh; chốt merge khi đủ kiểm tra. |
 
 ---
 
