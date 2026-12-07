@@ -1,0 +1,42 @@
+import { AuthMode } from './contracts';
+
+export const AUTH_COPY = {
+  tabs: {
+    login: 'Sign in',
+    register: 'Create account',
+  } as Record<AuthMode, string>,
+  login: {
+    title: 'Welcome back',
+    subtitle: 'Sign in with your email or username.',
+    identifierLabel: 'Email or username',
+    identifierPlaceholder: 'you@example.com or username',
+    passwordLabel: 'Password',
+    passwordPlaceholder: 'Enter your password',
+    rememberMeLabel: 'Keep me signed in',
+    submitLabel: 'Sign in',
+    submittingLabel: 'Signing in...',
+    requiredIdentifier: 'Please enter your email or username.',
+    requiredPassword: 'Please enter your password.',
+  },
+  register: {
+    title: 'Create your account',
+    subtitle: 'Set up your credentials to get started.',
+    emailLabel: 'Email',
+    emailPlaceholder: 'you@example.com',
+    usernameLabel: 'Username',
+    usernamePlaceholder: 'Choose a username',
+    passwordLabel: 'Password',
+    passwordPlaceholder: 'At least 8 characters',
+    confirmPasswordLabel: 'Confirm password',
+    confirmPasswordPlaceholder: 'Re-enter your password',
+    submitLabel: 'Create account',
+    submittingLabel: 'Creating account...',
+    requiredEmail: 'Please enter your email address.',
+    invalidEmail: 'Please enter a valid email address.',
+    requiredUsername: 'Please enter a username.',
+    invalidUsername: 'Username must be 3-24 characters (letters, numbers, _, -).',
+    requiredPassword: 'Please enter a password.',
+    shortPassword: 'Password must be at least 8 characters.',
+    mismatchPassword: 'Passwords do not match.',
+  },
+};
