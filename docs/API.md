@@ -260,3 +260,14 @@ class OwnershipRepository(Protocol):
 - **CSDL tài khoản (T2):** triển khai `SQLiteUserRepository` chạy trên `tmp_path / "studio.db"` độc lập, không cần khởi tạo FastAPI app.
 - **Dịch vụ xác thực (T2):** dùng thuật toán băm mật khẩu mạnh có salt (ví dụ `hashlib.scrypt` có sẵn trong thư viện chuẩn Python 3.12 — không cần thêm dependency ngoài làm lệch `uv.lock`!) và ký token bằng HMAC-SHA256 kèm `exp` + `jti` (hoặc bảng session trong SQLite).
 - **Phân quyền sở hữu (T4):** cung cấp FastAPI dependency `require_resource_owner(resource_type)` kiểm tra `current_user.id == owner_id`, trả `401` nếu chưa đăng nhập, `404` nếu không tìm thấy, `403 FORBIDDEN_RESOURCE` nếu khác chủ sở hữu.
+
+## 5. Quyết định phối hợp Tuần 2 (T2 Coordination)
+
+- **Chữ ký khởi tạo router:** `create_auth_router(user_repo: UserRepository, auth_service: AuthService)` để tách biệt tầng HTTP với tầng lưu trữ và nghiệp vụ xác thực, giúp test độc lập bằng fake/in-memory.
+- **Phân ranh giới module Backend:**
+  - HTTP routes, HTTP dependencies, cookie và kiểm tra CSRF thuộc **Issue #3** (Phúc Lâm).
+  - Bảng `users` SQLite và migration thuộc **Issue #4** (Anh Minh).
+  - Dịch vụ xác thực thuần (`scrypt`, token, bảng phiên và thu hồi phiên) thuộc **Issue #5** (Trung Kiên).
+  - Hợp đồng giao diện và contract test dùng chung thuộc **Issue #6** (Văn Phong).
+- **Cookie & CSRF:** Sử dụng cookie `neuro_auth` tách biệt hoàn toàn với `neuro_session`; các request thay đổi trạng thái dùng cookie trên trình duyệt phải đi kèm cơ chế kiểm tra CSRF (header `X-NeuroStudio`).
+- **Hợp đồng phía Frontend:** Kiểu dữ liệu `AuthClient`, chuẩn hóa lỗi và CSRF callback phía Web được quy định và đồng bộ tại **Issue #16** (Thế Dũng).
